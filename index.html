@@ -1,1 +1,47 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Carlill v Carbolic Smoke Ball — B1 Reading & Analysis</title>
+</head>
+<body>
+<p>Loading… If this persists, open the local file or wait for full deploy.</p>
+<script>
+fetch('https://cdn.jsdelivr.net/gh/uladzislaushevchik-sudo/carlill-case-b1@8a100eb37f9ab2cb3e7b752b6604ca87c2b01e2d/index.html')
+  .then(r => r.text())
+  .then(html => {
+    // Replace Russian with definitions client-side as fallback
+    const map = {
+      'реклама': 'a public notice (e.g. in a newspaper) that promotes a product or service',
+      'вознаграждение, награда': 'money or something valuable given for doing a particular action',
+      'договор, контракт': 'a legal agreement between two or more people or companies',
+      'предложение (в праве)': 'a clear promise that can become a contract if someone accepts it',
+      'акцепт, принятие предложения': 'saying “yes” to an offer — by words or by doing the required action',
+      'встречное предоставление (то, что каждая сторона даёт)': 'something of value that each side gives in a contract (not only money)',
+      'односторонний договор (один обещает, другой выполняет условие)': 'a contract where one side promises and the other accepts by performing an action',
+      'рекламное преувеличение, «пустые слова»': 'sales talk that is not meant as a serious legal promise',
+      'искренность': 'the quality of being honest and serious about what you say',
+      'депозит, положить деньги в банк': 'to put money into a bank account',
+      'грипп': 'a common illness that causes fever, cough and body pain',
+      'инструкция, указания': 'written information that tells you how to use something',
+      'отказать': 'to say no; to not agree to do something',
+      'подать в суд / требовать': 'to take someone to court / to ask for money that you believe you should get',
+      'обязательный, имеющий силу': 'having legal force — you must follow it',
+      'неясный, расплывчатый': 'not clear or exact; difficult to understand precisely'
+    };
+    let out = html;
+    for (const [ru, en] of Object.entries(map)) {
+      out = out.split(ru).join(en);
+    }
+    out = out.replace('Click to open translation / example.', 'Click to open an example.');
+    document.open();
+    document.write(out);
+    document.close();
+  })
+  .catch(e => {
+    document.body.innerHTML = '<p>Could not load. Use local file: materials/veronika-ugrinovich/Carlill_Case_B1_Interactive.html</p>';
+  });
+</script>
+</body>
+</html>
